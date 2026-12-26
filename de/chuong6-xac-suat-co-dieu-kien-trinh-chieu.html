@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6. Xác suất có điều kiện - Trình chiếu</title>
+<style>:root{--m:#85CED1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{--n:#1C7378;margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:#1E1A1B;font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body.luyen-tap{--n:#2C5D96}body.lam-bai{--n:#BA3A2C}body.trinh-chieu{--n:#8D3567}
+.khung{max-width:900px;margin:0 auto;padding:0 14px}
+.dau{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dau .khung{display:flex;align-items:center;gap:10px;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.dau h1{font-size:1.02rem;margin:0;flex:1 1 12em;line-height:1.3}
+.ve{color:#fff;text-decoration:none;font-size:1.4rem;padding:2px 8px}
+#cong-cu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #E0A100;outline-offset:1px}
+#cong-cu button{background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:4px 11px;font-size:.88rem;min-height:34px}
+#cong-cu button[aria-pressed=true]{background:#fff;color:var(--n)}
+.dongho{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem}
+.phan{font-size:1.05rem;margin:26px 0 8px;color:var(--n)}
+.cau{background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:12px 16px 14px;margin:12px 0;scroll-margin-top:80px}
+.cau header{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.so{font-weight:700;color:var(--n)}
+.muc{font-size:.76rem;border-radius:20px;padding:1px 10px;background:#eef;color:#334}
+.mN{background:#E3F4E6;color:#1D5A2A}.mH{background:#E3EEFB;color:#1E4B7E}.mV{background:#FDF0D8;color:#7A4B00}.mC{background:#FBE3E0;color:#8E261B}
+.hinh{display:block;text-align:center;margin:10px 0;overflow-x:auto}
+.hinh svg,.hinh img{max-width:100%;height:auto;display:inline-block;vertical-align:middle}
+.p .hinh{margin:0}
+.kem{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.kem>div:last-child{max-width:min(360px,44vw)}
+.giua{text-align:center}.cuon{display:block;overflow-x:auto;margin:10px 0}
+.bang{border-collapse:collapse;margin:0 auto}.bang td{border:1px solid #9aa;padding:4px 10px;text-align:center}
+.rieng{list-style:none}
+.pa{display:grid;gap:8px;margin-top:10px}.cot4{grid-template-columns:repeat(4,1fr)}.cot2{grid-template-columns:1fr 1fr}
+.p{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:inherit;border:1.5px solid #c9d3d6;border-radius:10px;padding:8px 12px;min-height:46px;min-width:0}
+.p>span{min-width:0;overflow-x:auto;overflow-y:hidden;flex:1}
+.p>b{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef2f3;font-size:.88rem}
+.p.chon,.nut2 .chon{border-color:var(--n);background:color-mix(in srgb,var(--n) 12%,#fff)}.p.chon>b{background:var(--n);color:#fff}
+.dung{border-color:#217A3A!important;background:#E4F5E8!important;color:#124a22!important}.sai{border-color:#B3261E!important;background:#FBE5E3!important;color:#7c1711!important}
+.y{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #e3e8ea;padding:8px 0}.y>span:first-child{min-width:0;overflow-x:auto;overflow-y:hidden}
+.nut2{display:flex;gap:6px;flex:none}.nut2 button{border:1.5px solid #c9d3d6;background:#fff;color:inherit;border-radius:8px;min-width:58px;min-height:40px}
+.ngan{margin-top:10px}.ngan input{width:9em;font-size:1.1rem;padding:6px 10px;border:1.5px solid #9fb0b4;border-radius:8px;text-align:center}
+.tl{width:100%;margin-top:10px;border:1.5px solid #9fb0b4;border-radius:8px;padding:8px}
+.cc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cc button,.nutto{border:1.5px solid var(--n);color:var(--n);background:#fff;border-radius:8px;padding:5px 13px;font-size:.92rem;min-height:38px}
+.cc .kt,.nutto{background:var(--n);color:#fff}
+.bao{margin:8px 0 0;font-weight:600}.bao:empty{display:none}
+.lg{margin-top:10px;padding:10px 14px;border-radius:10px;background:#F6F8F2;border:1px solid #d9e0cc;overflow-x:auto}
+.loi-hinh{color:#B3261E}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.bangso{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.bangso button{min-width:40px;height:38px;border-radius:8px;border:1.5px solid #c9d3d6;background:#fff;color:inherit}.bangso .day{background:color-mix(in srgb,var(--n) 18%,#fff);border-color:var(--n)}.bangso .nay{outline:3px solid var(--n);outline-offset:1px}
+.bangso i{font-style:normal;align-self:center;font-weight:700;color:var(--n);margin:0 2px 0 6px}
+.dieu{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+.the{background:#fff;border-radius:14px;padding:18px;margin:18px 0;border:1px solid #d5dfe1}.the h2{margin-top:0}.the label{display:block;margin:10px 0;font-weight:600}.the input{display:block;width:100%;padding:9px 12px;border:1.5px solid #9fb0b4;border-radius:8px;font-weight:400;margin-top:4px}
+.diem{font-size:2rem;font-weight:800;color:var(--n);margin:.2em 0}
+footer{text-align:center;color:#566;font-size:.9rem;padding:20px 14px 34px}
+/* trình chiếu */
+body.trinh-chieu{--co:1.5;overflow:hidden;background:#fff}
+.trinh-chieu footer,.trinh-chieu .phan{display:none}
+.trinh-chieu #than{max-width:none;padding:0 3vw;height:calc(100dvh - 60px);overflow:auto;position:relative}
+.trinh-chieu .dau .khung{max-width:none}
+.trinh-chieu .cau{display:none;border:0;border-radius:0;font-size:calc(17px*var(--co));padding:12px 0 70px;max-width:1500px;margin:0 auto}
+.trinh-chieu .cau.nay{display:block}
+.trinh-chieu .cc button,.trinh-chieu .muc{font-size:1rem}
+.trinh-chieu .cc{position:relative;z-index:6}
+.trinh-chieu .p>b{width:1.7em;height:1.7em}
+#ve{position:absolute;left:0;top:0;z-index:5;pointer-events:none;touch-action:none}#ve.bat{pointer-events:auto;cursor:crosshair}
+@media(max-width:640px){body{font-size:16px}.cot4{grid-template-columns:1fr 1fr}.cot2{grid-template-columns:1fr}.kem{grid-template-columns:1fr}.kem>div:last-child{max-width:100%}.y{flex-wrap:wrap}.cau{padding:10px 12px}.trinh-chieu .cau{font-size:calc(12.5px*var(--co))}}
+@media print{.dau,.cc,footer,.bangso,.dieu{display:none}.cau{break-inside:avoid;border:0}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],vv:['\\overrightarrow{#1}',1],vec:['\\overrightarrow{#1}',1],wideparen:['\\overset{\\frown}{#1}',1],parallelogram:'\\unicode{x25B1}'}},
+chtml:{mtextInheritFont:true},options:{ignoreHtmlClass:'khong-toan',enableMenu:true}};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body class="trinh-chieu">
+<header class="dau"><div class="khung"><a class="ve" href="../index.html" aria-label="Về danh sách đề">←</a><h1>Chương 6. Xác suất có điều kiện</h1><div id="cong-cu"></div></div></header>
+<main class="khung" id="than">
+<h2 class="phan">PHẦN I. Trắc nghiệm nhiều lựa chọn</h2>
+<section class="cau" id="c1" data-n="1" data-loai="mc" data-da="C"><header><span class="so">Câu 1</span></header><div class="de">Cho hai biến cố độc lập $A$ và $B$. Biết $P(A)=0{,}4$ và $P(B)=0{,}5$. Xác suất của biến cố giao $A\cap B$ là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}9$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}2$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}16$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $A,B$ độc lập nên $P(A\cap B)=P(A)\cdot P(B)=0{,}4\cdot 0{,}5=0{,}2$.</div></section>
+<section class="cau" id="c2" data-n="2" data-loai="mc" data-da="B"><header><span class="so">Câu 2</span></header><div class="de">Cho hai biến cố $A$ và $B$ bất kỳ. Công thức xác suất có điều kiện của $B$ với điều kiện $A$ đã xảy ra (với $P(A)&gt;0$) là:</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$P(B| A)=\dfrac{P(A\cap B)}{P(B)}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$P(B| A)=\dfrac{P(A\cap B)}{P(A)}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$P(B| A)=P(A)\cdot P(B)$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$P(B| A)=\dfrac{P(A)}{P(B)}$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo định nghĩa xác suất có điều kiện, $P(B| A)=\dfrac{P(A\cap B)}{P(A)}$ với $P(A)&gt;0$.</div></section>
+<section class="cau" id="c3" data-n="3" data-loai="mc" data-da="B"><header><span class="so">Câu 3</span></header><div class="de">Gieo một con xúc xắc cân đối và đồng chất. Gọi $A$ là biến cố "Số chấm xuất hiện là số lẻ", $B$ là biến cố "Số chấm xuất hiện lớn hơn $3$". Xác suất có điều kiện $P(A| B)$ bằng:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$\dfrac{1}{2}$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$\dfrac{1}{3}$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$\dfrac{1}{6}$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$\dfrac{2}{3}$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $B=\{4;5;6\}$ và $A\cap B=\{5\}$ nên $P(A| B)=\dfrac{n(A\cap B)}{n(B)}=\dfrac{1}{3}$.</div></section>
+<section class="cau" id="c4" data-n="4" data-loai="mc" data-da="C"><header><span class="so">Câu 4</span></header><div class="de">Một xạ thủ bắn vào bia hai viên đạn độc lập. Xác suất bắn trúng của viên thứ nhất là $0{,}8$ và viên thứ hai là $0{,}7$. Xác suất để cả hai viên đều trúng bia là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$1{,}5$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}1$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}56$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}94$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Hai viên đạn độc lập nên xác suất cả hai viên đều trúng bia là $0{,}8\cdot 0{,}7=0{,}56$.</div></section>
+<section class="cau" id="c5" data-n="5" data-loai="mc" data-da="B"><header><span class="so">Câu 5</span></header><div class="de">Cho $P(A)=0{,}6$; $P(B)=0{,}3$ và $P(A| B)=0{,}8$. Khi đó $P(A\cap B)$ bằng:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}18$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}24$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}48$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}5$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức nhân xác suất, $P(A\cap B)=P(B)\cdot P(A| B)=0{,}3\cdot 0{,}8=0{,}24$.</div></section>
+<section class="cau" id="c6" data-n="6" data-loai="mc" data-da="A"><header><span class="so">Câu 6</span></header><div class="de">Một lớp học có $40$ học sinh, trong đó có $25$ học sinh thích môn Toán, $20$ học sinh thích môn Văn và $10$ học sinh thích cả hai môn. Chọn ngẫu nhiên một học sinh. Biết rằng học sinh đó thích môn Toán, xác suất để học sinh đó cũng thích môn Văn là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}4$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}5$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}25$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}2$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Trong $25$ học sinh thích môn Toán có $10$ học sinh thích cả môn Văn nên xác suất cần tìm là $\dfrac{10}{25}=0{,}4$.</div></section>
+<section class="cau" id="c7" data-n="7" data-loai="mc" data-da="B"><header><span class="so">Câu 7</span></header><div class="de">Cho $P(A)=0{,}4$; $P(B)=0{,}5$ và $P(A\cup B)=0{,}7$. Xác suất có điều kiện $P(A| B)$ bằng:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}2$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}4$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}5$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}8$.</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> $P(A\cap B)=P(A)+P(B)-P(A\cup B)=0{,}4+0{,}5-0{,}7=0{,}2$. Vậy $P(A| B)=\dfrac{P(A\cap B)}{P(B)}=\dfrac{0{,}2}{0{,}5}=0{,}4$.</div></section>
+<section class="cau" id="c8" data-n="8" data-loai="mc" data-da="C"><header><span class="so">Câu 8</span></header><div class="de">Một dây chuyền sản xuất sản phẩm với tỉ lệ phế phẩm là $5\%$. Một thiết bị kiểm tra tự động có khả năng phát hiện đúng phế phẩm với xác suất $98\%$, nhưng cũng kết luận nhầm một sản phẩm tốt là phế phẩm với xác suất $2\%$. Chọn ngẫu nhiên một sản phẩm, xác suất để thiết bị kết luận nó là phế phẩm là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}049$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}019$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}068$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}05$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức xác suất toàn phần, xác suất thiết bị kết luận sản phẩm là phế phẩm là $0{,}05\cdot 0{,}98+0{,}95\cdot 0{,}02=0{,}049+0{,}019=0{,}068$.</div></section>
+<section class="cau" id="c9" data-n="9" data-loai="mc" data-da="A"><header><span class="so">Câu 9</span></header><div class="de">Theo công thức xác suất đầy đủ, nếu $\{B_1,B_2\}$ là một hệ đầy đủ các biến cố thì xác suất của biến cố $A$ được tính bởi:</div><div class="pa cot2" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$P(A)=P(B_1)\cdot P(A| B_1)+P(B_2)\cdot P(A| B_2)$.</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$P(A)=P(B_1)+P(B_2)$.</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$P(A)=P(A| B_1)+P(A| B_2)$.</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$P(A)=P(B_1)\cdot P(B_2)\cdot P(A)$.</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức xác suất toàn phần với hệ đầy đủ $\{B_1,B_2\}$, $P(A)=P(B_1)\cdot P(A| B_1)+P(B_2)\cdot P(A| B_2)$.</div></section>
+<section class="cau" id="c10" data-n="10" data-loai="mc" data-da="B"><header><span class="so">Câu 10</span></header><div class="de">Một căn bệnh có tỉ lệ mắc trong cộng đồng là $0{,}1\%$. Một xét nghiệm y tế có độ nhạy (xác suất dương tính nếu mắc bệnh) là $99\%$ và độ đặc hiệu (xác suất âm tính nếu không mắc bệnh) là $95\%$. Nếu một người có kết quả xét nghiệm dương tính, xác suất người đó thực sự mắc bệnh là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}99$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}019$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}05$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}95$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức Bayes, xác suất cần tìm là $\dfrac{0{,}001\cdot 0{,}99}{0{,}001\cdot 0{,}99+0{,}999\cdot 0{,}05}=\dfrac{11}{566}\approx 0{,}019$.</div></section>
+<section class="cau" id="c11" data-n="11" data-loai="mc" data-da="A"><header><span class="so">Câu 11</span></header><div class="de">Có hai hộp sản phẩm. Hộp I có $8$ chính phẩm và $2$ phế phẩm. Hộp II có $7$ chính phẩm và $3$ phế phẩm. Lấy ngẫu nhiên một hộp rồi từ đó lấy ra một sản phẩm. Xác suất để lấy được chính phẩm là:</div><div class="pa cot4" role="group" aria-label="Phương án"><button type="button" class="p" data-k="A"><b>A</b><span>$0{,}75$</span></button><button type="button" class="p" data-k="B"><b>B</b><span>$0{,}8$</span></button><button type="button" class="p" data-k="C"><b>C</b><span>$0{,}7$</span></button><button type="button" class="p" data-k="D"><b>D</b><span>$0{,}15$</span></button></div><div class="cc"><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức xác suất toàn phần, xác suất lấy được chính phẩm là $\dfrac{1}{2}\cdot\dfrac{8}{10}+\dfrac{1}{2}\cdot\dfrac{7}{10}=0{,}75$.</div></section>
+<h2 class="phan">PHẦN II. Trắc nghiệm đúng/sai</h2>
+<section class="cau" id="c12" data-n="12" data-loai="tf" data-da="DSSD"><header><span class="so">Câu 1</span></header><div class="de">(<b>Đề thi thử 2025 Bình Thuận</b>) Một nghiên cứu đã chỉ ra rằng tỉ lệ người bị lao phổi trong nhóm $X$ những người mắc phải hội chứng suy giảm miễn dịch $H$ là $15{,}2\%$. Kết quả nghiên cứu về một số triệu chứng lâm sàng như có ho trong vòng bốn tuần, hoặc có bị sốt trong vòng bốn tuần, hoặc ra mồ hôi ban đêm từ ba tuần trở lên của nhóm $X$ cho thấy: trong số những người mắc bệnh lao phổi, có $93{,}2\%$ trường hợp có ít nhất một triệu chứng; trong số những người không mắc bệnh lao phổi, có $35{,}8\%$ trường hợp không có triệu chứng nào.</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Gặp ngẫu nhiên một bệnh nhân thuộc nhóm $X$, xác suất bệnh nhân bị lao phổi là $0{,}152$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Gặp được bệnh nhân không mắc bệnh lao phổi, xác suất bệnh nhân đó có ít nhất một triệu chứng trên là $0{,}358$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Có $70\%$ bệnh nhân thuộc nhóm $X$ có ít nhất một triệu chứng trên (kết quả tính theo phần trăm được làm tròn đến hàng đơn vị).</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Trong số những bệnh nhân có ít nhất một triệu chứng trên, có $21\%$ người mắc bệnh lao phổi (kết quả tính theo phần trăm được làm tròn đến hàng đơn vị).</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $T$ là biến cố bệnh nhân bị lao phổi, $S$ là biến cố bệnh nhân có ít nhất một triệu chứng. Ta có $P(T)=0{,}152$, $P(S| T)=0{,}932$, $P(\overline{S}|\overline{T})=0{,}358$ nên $P(S|\overline{T})=0{,}642$.
+<ul><li>$P(T)=15{,}2\%=0{,}152$: <b>đúng</b>.
+</li><li>$P(S|\overline{T})=1-0{,}358=0{,}642\ne 0{,}358$: <b>sai</b>.
+</li><li>Theo công thức xác suất toàn phần, $P(S)=0{,}152\cdot 0{,}932+0{,}848\cdot 0{,}642=0{,}68608\approx 69\%\ne 70\%$: <b>sai</b>.
+</li><li>Theo công thức Bayes, $P(T| S)=\dfrac{0{,}152\cdot 0{,}932}{0{,}68608}\approx 0{,}2065\approx 21\%$: <b>đúng</b>.
+</li></ul></div></section>
+<section class="cau" id="c13" data-n="13" data-loai="tf" data-da="DDSD"><header><span class="so">Câu 2</span></header><div class="de">(<b>Đề thi TN 2025</b>) Một phần mềm nhận dạng tin nhắn quảng cáo trên điện thoại bằng cách dựa theo từ khóa để đánh dấu một số tin nhắn được gửi đến. Qua một thời gian dài sử dụng, người ta thấy rằng trong số tất cả các tin nhắn gửi đến, có $15\%$ số tin nhắn bị đánh dấu. Trong số các tin nhắn bị đánh dấu, có $10\%$ số tin nhắn không phải là quảng cáo. Trong số các tin nhắn không bị đánh dấu, có $5\%$ số tin nhắn là quảng cáo.<br>Chọn ngẫu nhiên một tin nhắn được gửi đến điện thoại.</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Xác suất để tin nhắn đó không bị đánh dấu bằng $0{,}85$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Xác suất để tin nhắn đó không phải là quảng cáo, biết rằng nó không bị đánh dấu, bằng $0{,}95$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Xác suất để tin nhắn đó không phải là quảng cáo bằng $0{,}85$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Xác suất để tin nhắn đó không bị đánh dấu, biết rằng nó không phải là quảng cáo, lớn hơn $0{,}95$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $M$ là biến cố tin nhắn bị đánh dấu, $Q$ là biến cố tin nhắn là quảng cáo. Ta có $P(M)=0{,}15$, $P(\overline{Q}| M)=0{,}10$, $P(Q|\overline{M})=0{,}05$.
+<ul><li>$P(\overline{M})=1-0{,}15=0{,}85$: <b>đúng</b>.
+</li><li>$P(\overline{Q}|\overline{M})=1-0{,}05=0{,}95$: <b>đúng</b>.
+</li><li>Theo công thức xác suất toàn phần, $P(\overline{Q})=0{,}15\cdot 0{,}10+0{,}85\cdot 0{,}95=0{,}8225\ne 0{,}85$: <b>sai</b>.
+</li><li>Theo công thức Bayes, $P(\overline{M}|\overline{Q})=\dfrac{0{,}85\cdot 0{,}95}{0{,}8225}\approx 0{,}982&gt;0{,}95$: <b>đúng</b>.
+</li></ul></div></section>
+<section class="cau" id="c14" data-n="14" data-loai="tf" data-da="DSDD"><header><span class="so">Câu 3</span></header><div class="de">(<b>Đề thi thử 2026 Lâm Đồng</b>) Hệ thống kiểm soát nội dung của một trang mạng xã hội tự động đánh dấu các bài đăng vi phạm Luật an ninh mạng. Thống kê cho thấy có $25\%$ số bài đăng bị hệ thống đánh dấu. Trong số các bài đăng bị đánh dấu, có $12\%$ bài đăng đánh dấu nhầm (bài đăng không vi phạm Luật an ninh mạng nhưng bị đánh dấu). Trong số các bài đăng không bị đánh dấu, vẫn có $6\%$ bài đăng vi phạm Luật an ninh mạng. Chọn ngẫu nhiên một bài đăng trên trang mạng xã hội này.</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Xác suất chọn được bài đăng không bị hệ thống đánh dấu bằng $0{,}75$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Xác suất chọn được bài đăng vi phạm, biết rằng nó không bị đánh dấu bằng $0{,}12$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Xác suất chọn được bài đăng vi phạm bằng $0{,}265$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Xác suất chọn được bài đăng bị đánh dấu, biết rằng nó là bài đăng vi phạm xấp xỉ bằng $0{,}83$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Gọi $M$ là biến cố bài đăng bị đánh dấu, $V$ là biến cố bài đăng vi phạm. Ta có $P(M)=0{,}25$, $P(\overline{V}| M)=0{,}12$ nên $P(V| M)=0{,}88$, và $P(V|\overline{M})=0{,}06$.
+<ul><li>$P(\overline{M})=1-0{,}25=0{,}75$: <b>đúng</b>.
+</li><li>$P(V|\overline{M})=0{,}06\ne 0{,}12$: <b>sai</b>.
+</li><li>Theo công thức xác suất toàn phần, $P(V)=0{,}25\cdot 0{,}88+0{,}75\cdot 0{,}06=0{,}265$: <b>đúng</b>.
+</li><li>Theo công thức Bayes, $P(M| V)=\dfrac{0{,}25\cdot 0{,}88}{0{,}265}=\dfrac{44}{53}\approx 0{,}83$: <b>đúng</b>.
+</li></ul></div></section>
+<section class="cau" id="c15" data-n="15" data-loai="tf" data-da="DDSS"><header><span class="so">Câu 4</span></header><div class="de">(<b>Đề thi TN 2026 lần 1</b>) Nhằm đưa ra cảnh báo sớm về tình trạng sức khỏe của cư dân, người ta sử dụng một ứng dụng trí tuệ nhân tạo để sàng lọc nguy cơ mắc bệnh dựa trên hồ sơ y tế được lưu trữ. Khi phát hiện nguy cơ mắc bệnh, ứng dụng này sẽ gửi cảnh báo để giúp người dân đi khám bệnh kịp thời. Người ta dùng ứng dụng này để tầm soát nguy cơ mắc một loại bệnh.<br>Kết quả thu được khi quét thử nghiệm hồ sơ y tế của $10000$ người như sau: Có $1000$ người nhận được cảnh báo và $9000$ người còn lại không nhận được cảnh báo từ ứng dụng. Trong số $1000$ người nhận được cảnh báo thì có $700$ người có bệnh và $300$ người không có bệnh. Trong số $9000$ người không nhận được cảnh báo thì có $100$ người có bệnh và $8900$ người không có bệnh.<br>Chọn ngẫu nhiên một người trong số $10000$ người nói trên.</div><div class="ds"><div class="y" data-i="0"><span><b>a)</b> Xác suất để người đó không nhận được cảnh báo từ ứng dụng bằng $0{,}9$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="1"><span><b>b)</b> Xác suất để người đó không có bệnh, biết rằng người đó không nhận được cảnh báo từ ứng dụng, lớn hơn $0{,}98$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="2"><span><b>c)</b> Xác suất để người đó không có bệnh bằng $0{,}9$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div><div class="y" data-i="3"><span><b>d)</b> Xác suất để người đó không nhận được cảnh báo từ ứng dụng, biết rằng người đó không có bệnh, nhỏ hơn $0{,}95$.</span><span class="nut2"><button type="button" data-k="D">Đúng</button><button type="button" data-k="S">Sai</button></span></div></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> <ul><li>Xác suất không nhận được cảnh báo là $\dfrac{9000}{10000}=0{,}9$: <b>đúng</b>.
+</li><li>Trong $9000$ người không nhận được cảnh báo có $8900$ người không có bệnh nên xác suất là $\dfrac{8900}{9000}\approx 0{,}989&gt;0{,}98$: <b>đúng</b>.
+</li><li>Số người không có bệnh là $300+8900=9200$ nên xác suất là $\dfrac{9200}{10000}=0{,}92\ne 0{,}9$: <b>sai</b>.
+</li><li>Trong $9200$ người không có bệnh có $8900$ người không nhận được cảnh báo nên xác suất là $\dfrac{8900}{9200}\approx 0{,}967$, không nhỏ hơn $0{,}95$: <b>sai</b>.
+</li></ul></div></section>
+<h2 class="phan">PHẦN III. Trả lời ngắn</h2>
+<section class="cau" id="c16" data-n="16" data-loai="sa" data-da="0,08"><header><span class="so">Câu 1</span></header><div class="de">Có hai chiếc hộp, hộp I có $6$ quả bóng màu đỏ và $4$ quả bóng màu vàng, hộp II có $7$ quả bóng màu đỏ và $3$ quả bóng màu vàng, các quả bóng có cùng kích thước và khối lượng. Lấy ngẫu nhiên một quả bóng từ hộp I bỏ vào hộp II. Sau đó, lấy ra ngẫu nhiên một quả bóng từ hộp II. Tính xác suất để quả bóng được lấy ra từ hộp II là quả bóng được chuyển từ hộp I sang, biết rằng quả bóng đó có màu đỏ (làm tròn kết quả đến hàng phần trăm).</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 1"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Xác suất quả bóng lấy ra từ hộp II có màu đỏ là $\dfrac{6}{10}\cdot\dfrac{8}{11}+\dfrac{4}{10}\cdot\dfrac{7}{11}=\dfrac{38}{55}$. Xác suất quả bóng lấy ra chính là quả bóng được chuyển từ hộp I sang và có màu đỏ là $\dfrac{6}{10}\cdot\dfrac{1}{11}=\dfrac{3}{55}$. Theo công thức Bayes, xác suất cần tìm là $\dfrac{3/55}{38/55}=\dfrac{3}{38}\approx 0{,}08$.</div></section>
+<section class="cau" id="c17" data-n="17" data-loai="sa" data-da="0,25"><header><span class="so">Câu 2</span></header><div class="de">Một nhà máy có hai phân xưởng I và II tương ứng làm ra $40\%$ và $60\%$ sản phẩm của nhà máy. Biết rằng tỉ lệ phế phẩm của hai phân xưởng I và II tương ứng là $1\%$ và $2\%$. Chọn ngẫu nhiên một sản phẩm của nhà máy thì thấy nó là phế phẩm. Tính xác suất để sản phẩm đó thuộc phân xưởng I.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 2"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức Bayes, xác suất cần tìm là $\dfrac{0{,}4\cdot 0{,}01}{0{,}4\cdot 0{,}01+0{,}6\cdot 0{,}02}=\dfrac{0{,}004}{0{,}016}=0{,}25$.</div></section>
+<section class="cau" id="c18" data-n="18" data-loai="sa" data-da="0,3"><header><span class="so">Câu 3</span></header><div class="de">Có hai đồng xu có hình thức giống nhau, trong đó có một đồng xu cân đối đồng chất và một đồng xu không cân đối có xác suất khi tung đồng xu xuất hiện mặt ngửa là $\dfrac{2}{3}$. Một người lấy ngẫu nhiên một đồng xu trong hai đồng xu đã cho, tung đồng xu đó $3$ lần thì đều thấy xuất hiện mặt ngửa, xác suất người đó lấy được đồng xu cân đối là bao nhiêu? (Kết quả làm tròn đến hàng phần mười)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 3"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức Bayes, xác suất cần tìm là $\dfrac{\dfrac{1}{2}\cdot\left(\dfrac{1}{2}\right)^3}{\dfrac{1}{2}\cdot\left(\dfrac{1}{2}\right)^3+\dfrac{1}{2}\cdot\left(\dfrac{2}{3}\right)^3}=\dfrac{27}{91}\approx 0{,}3$.</div></section>
+<section class="cau" id="c19" data-n="19" data-loai="sa" data-da="0,50"><header><span class="so">Câu 4</span></header><div class="de">Đề thi tốt nghiệp THPT Quốc Gia bắt đầu từ năm 2025 sẽ có ba phần, trong đó có phần câu hỏi đúng sai. Một câu hỏi sẽ có bốn ý và mỗi ý hỏi chỉ có thể trả lời đúng hoặc sai. Thí sinh trả lời đúng $1$ ý được $0{,}1$ điểm, trả lời đúng $2$ ý được $0{,}25$ điểm, trả lời đúng $3$ ý được $0{,}5$ điểm và trả lời đúng cả $4$ ý được $1{,}0$ điểm. Bạn Nam khi trả lời câu hỏi này đã biết làm chính xác được $1$ ý và chọn bừa $3$ ý còn lại. Biết rằng người ra đề không để đáp án câu này là toàn đúng hoặc toàn sai. Tính xác suất để bạn Nam được ít nhất $0{,}5$ điểm. (Kết quả làm tròn đến chữ số thập phân thứ hai sau dấu phẩy)</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 4"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Bạn Nam đã đúng $1$ ý nên để được ít nhất $0{,}5$ điểm, bạn cần trả lời đúng ít nhất $2$ trong $3$ ý chọn bừa. Mỗi ý chọn bừa có xác suất trả lời đúng là $\dfrac{1}{2}$, độc lập với các ý còn lại, nên trong $2^3=8$ khả năng chọn bừa có $3+1=4$ khả năng đúng ít nhất $2$ ý, xác suất cần tìm là $\dfrac{4}{8}=0{,}50$.</div></section>
+<section class="cau" id="c20" data-n="20" data-loai="sa" data-da="0,97"><header><span class="so">Câu 5</span></header><div class="de">Có $2$ chuồng thỏ. Chuồng I có $5$ con thỏ đen và $10$ con thỏ trắng. Chuồng II có $7$ con thỏ đen và $3$ con thỏ trắng. Trước tiên, từ chuồng II lấy ngẫu nhiên $1$ con thỏ rồi cho vào chuồng I. Sau đó, từ chuồng I bắt ngẫu nhiên $1$ con thỏ. Giả sử con thỏ bắt được là thỏ trắng. Tính xác suất để con thỏ này là con thỏ trắng thuộc chuồng thứ nhất.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 5"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Sau khi chuyển, chuồng I có $16$ con thỏ. Xác suất bắt được thỏ trắng là $\dfrac{3}{10}\cdot\dfrac{11}{16}+\dfrac{7}{10}\cdot\dfrac{10}{16}=\dfrac{103}{160}$. Xác suất bắt được một con thỏ trắng thuộc chuồng thứ nhất là $\dfrac{10}{16}=\dfrac{100}{160}$. Theo công thức Bayes, xác suất cần tìm là $\dfrac{100/160}{103/160}=\dfrac{100}{103}\approx 0{,}97$.</div></section>
+<section class="cau" id="c21" data-n="21" data-loai="sa" data-da="0,28"><header><span class="so">Câu 6</span></header><div class="de">Bạn Bình thực hiện hai thí nghiệm liên tiếp. Xác suất thí nghiệm thứ nhất thành công là $0{,}7$. Nếu thí nghiệm đầu thành công thì xác suất thành công ở thí nghiệm thứ hai là $0{,}9$, nếu thí nghiệm đầu không thành công thì xác suất thành công ở thí nghiệm thứ hai là $0{,}4$. Tính xác suất để thí nghiệm lần thứ nhất thành công, biết thí nghiệm lần thứ hai không thành công.</div><div class="ngan"><label>Đáp số: <input inputmode="text" autocomplete="off" maxlength="4" aria-label="Đáp số câu 6"></label></div><div class="cc"><button type="button" class="kt">Kiểm tra</button><button type="button" class="hd">Hiện đáp án</button><button type="button" class="lgb" aria-expanded="false">Xem lời giải</button></div><p class="bao" role="status"></p><div class="lg" hidden><b>Lời giải.</b> Theo công thức Bayes, xác suất cần tìm là $\dfrac{0{,}7\cdot (1-0{,}9)}{0{,}7\cdot (1-0{,}9)+0{,}3\cdot (1-0{,}4)}=\dfrac{0{,}07}{0{,}25}=0{,}28$.</div></section>
+</main>
+<footer></footer>
+<script id="du-lieu" type="application/json">{"ban": "trinh-chieu", "ma": "chuong6-xac-suat-co-dieu-kien", "ten": "Chương 6. Xác suất có điều kiện", "phut": 45, "gas": "", "tong": 9.75, "coTuLuan": false}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('du-lieu').textContent),than=document.getElementById('than'),cc=document.getElementById('cong-cu');
+var CAU=[].slice.call(document.querySelectorAll('.cau'));
+var KHOA='de-toan:'+location.pathname+':'+D.ma+':'+D.ban;
+function doc(){try{return JSON.parse(localStorage.getItem(KHOA)||'null')}catch(e){return null}}
+function ghi(o){try{localStorage.setItem(KHOA,JSON.stringify(o))}catch(e){}}
+function tao(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function nut(x,f,cha,c){var b=tao('button',c,x);b.type='button';b.addEventListener('click',f);(cha||cc).append(b);return b}
+function so(v){return String(v).replace(/\s/g,'').replace('−','-').replace(',','.')}
+function bang(a,b){a=so(a);b=so(b);if(a==='')return false;return a===b||(!isNaN(a)&&!isNaN(b)&&Math.abs(a-b)<1e-9)}
+/* đọc / đặt câu trả lời của một câu */
+function lay(c){var l=c.dataset.loai,x;
+  if(l==='mc'){x=c.querySelector('.p.chon');return x?x.dataset.k:''}
+  if(l==='tf')return [].map.call(c.querySelectorAll('.y'),function(y){var b=y.querySelector('.chon');return b?b.dataset.k:'-'}).join('');
+  x=c.querySelector('input,textarea');return x?x.value.trim():''}
+function dat(c,v){var l=c.dataset.loai;if(!v)return;
+  if(l==='mc'){var p=c.querySelector('.p[data-k="'+v+'"]');if(p)p.classList.add('chon')}
+  else if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){var b=y.querySelector('[data-k="'+v[i]+'"]');if(b)b.classList.add('chon')});
+  else c.querySelector('input,textarea').value=v}
+function daLam(c){var v=lay(c);return c.dataset.loai==='tf'?/[DS]/.test(v):v!==''}
+function diemCau(l,v,k){
+  if(l==='mc')return v===k?.25:0;
+  if(l==='sa')return bang(v,k)?.5:0;
+  if(l==='tf'){var n=0;for(var i=0;i<4;i++)n+=v[i]===k[i];return [0,.1,.25,.5,1][n]}
+  return 0}
+function chuDA(l,k){return l==='tf'?k.split('').map(function(x,i){return 'abcd'[i]+') '+(x==='D'?'Đúng':'Sai')}).join(' · '):k}
+/* tô đúng/sai; lo = lộ cả đáp án đúng */
+function to(c,lo){var l=c.dataset.loai,k=c.dataset.da,v=lay(c);
+  if(l==='mc')c.querySelectorAll('.p').forEach(function(p){p.classList.toggle('dung',p.dataset.k===k&&(lo||v===k));p.classList.toggle('sai',p.dataset.k===v&&v!==k)});
+  if(l==='tf')c.querySelectorAll('.y').forEach(function(y,i){y.querySelectorAll('button').forEach(function(b){var ch=b.classList.contains('chon');b.classList.toggle('dung',b.dataset.k===k[i]&&(lo||ch));b.classList.toggle('sai',ch&&b.dataset.k!==k[i])})});
+  if(l==='sa'){var i=c.querySelector('input');i.classList.toggle('dung',bang(v,k));i.classList.toggle('sai',v!==''&&!bang(v,k))}}
+function boTo(c){c.querySelectorAll('.dung,.sai').forEach(function(x){x.classList.remove('dung','sai')});var b=c.querySelector('.bao');if(b)b.textContent=''}
+function dungHet(c){var l=c.dataset.loai;return l==='tf'?lay(c)===c.dataset.da:l==='sa'?bang(lay(c),c.dataset.da):lay(c)===c.dataset.da}
+var khoa=false,saiKhiDoi=function(){};
+than.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;var c=b.closest('.cau');if(!c)return;
+  if(b.classList.contains('p')){
+    if(khoa||c.dataset.xong)return;
+    c.querySelectorAll('.p').forEach(function(x){x.classList.toggle('chon',x===b)});
+    if(D.ban!=='lam-bai')kiem(c);saiKhiDoi(c);
+  }else if(b.parentNode.classList.contains('nut2')){
+    if(khoa||c.dataset.xong)return;
+    boTo(c);b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('chon',x===b)});saiKhiDoi(c);
+  }else if(b.classList.contains('kt'))kiem(c);
+  else if(b.classList.contains('hd')){to(c,true);c.querySelector('.bao').textContent='Đáp án: '+chuDA(c.dataset.loai,c.dataset.da)}
+  else if(b.classList.contains('lgb'))moLG(c,c.querySelector('.lg').hidden);
+  else if(b.classList.contains('tex')){var t='\\begin{ex}'+b.dataset.tex+'\n\\end{ex}';
+    var ok=function(){b.textContent='Đã chép ✓';setTimeout(function(){b.textContent='Chép mã LaTeX'},1500)};
+    var tay=function(){var a=tao('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,tay);else tay()}
+});
+than.addEventListener('input',function(ev){var c=ev.target.closest('.cau');if(c){boTo(c);saiKhiDoi(c)}});
+than.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){var c=ev.target.closest('.cau');if(c&&c.dataset.da!==undefined&&D.ban!=='lam-bai')kiem(c)}});
+function moLG(c,mo){var g=c.querySelector('.lg'),b=c.querySelector('.lgb');if(!g)return;g.hidden=!mo;b.textContent=mo?'Ẩn lời giải':'Xem lời giải';b.setAttribute('aria-expanded',mo)}
+function kiem(c){var bao=c.querySelector('.bao');
+  if(!daLam(c)||(c.dataset.loai==='tf'&&/-/.test(lay(c)))){bao.textContent='Em trả lời đủ rồi bấm Kiểm tra nhé.';return}
+  var ok=dungHet(c);to(c,D.ban==='luyen-tap');
+  bao.textContent=ok?'✓ Chính xác!':D.ban==='luyen-tap'?'✗ Chưa đúng. Đáp án: '+chuDA(c.dataset.loai,c.dataset.da):'✗ Chưa đúng, em thử lại.';
+  if(D.ban==='luyen-tap'){c.dataset.xong=ok?'dung':'sai';moLG(c,true)}
+  saiKhiDoi(c)}
+/* ===== Bài giảng ===== */
+function baiGiang(){
+  var het=nut('Hiện tất cả lời giải',function(){var mo=het.getAttribute('aria-pressed')!=='true';het.setAttribute('aria-pressed',mo);het.textContent=mo?'Ẩn tất cả lời giải':'Hiện tất cả lời giải';CAU.forEach(function(c){moLG(c,mo)})});
+  than.prepend(bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}));
+}
+function bangSo(f){var d=tao('nav','bangso'),truoc='';d.setAttribute('aria-label','Danh sách câu');var p=0;
+  CAU.forEach(function(c){if(c.dataset.loai!==truoc){truoc=c.dataset.loai;p++;d.append(tao('i','',['','I','II','III','IV','V','VI'][p]))}
+    var b=nut(c.querySelector('.so').textContent.replace('Câu ',''),function(){f(c)},d);b.dataset.c=c.dataset.n;b.setAttribute('aria-label','Phần '+p+' câu '+b.textContent)});
+  return d}
+function nutSo(c){return than.querySelector('.bangso [data-c="'+c.dataset.n+'"]')}
+/* ===== Luyện tập ===== */
+function luyenTap(){
+  var st=doc()||{i:0,v:{},x:{}},bs=bangSo(function(c){den(CAU.indexOf(c))}),dem=tao('span');
+  than.prepend(bs);cc.append(dem);
+  nut('Làm lại',function(){try{localStorage.removeItem(KHOA)}catch(e){}location.reload()});
+  document.querySelectorAll('.phan').forEach(function(h){h.hidden=true});
+  var d=tao('div','dieu');nut('← Câu trước',function(){den(i-1)},d,'nutto');nut('Câu sau →',function(){den(i+1)},d,'nutto');than.append(d);
+  CAU.forEach(function(c){dat(c,st.v[c.dataset.n]);if(st.x[c.dataset.n]){c.dataset.xong=st.x[c.dataset.n];to(c,true);moLG(c,true);var n=c.querySelector('input');if(n)n.readOnly=true}});
+  var i=Math.min(st.i||0,CAU.length-1);
+  function cap(){var x=0,y=0;CAU.forEach(function(c){var b=nutSo(c),k=c.dataset.xong;b.classList.toggle('dung',k==='dung');b.classList.toggle('sai',k==='sai');b.classList.toggle('nay',CAU[i]===c);if(k){y++;x+=k==='dung'}});dem.textContent='Đúng '+x+'/'+y+' · đã làm '+y+'/'+CAU.length}
+  function luu(){st={i:i,v:{},x:{}};CAU.forEach(function(c){st.v[c.dataset.n]=lay(c);if(c.dataset.xong)st.x[c.dataset.n]=c.dataset.xong});ghi(st)}
+  function den(k){if(k<0||k>=CAU.length)return;i=k;CAU.forEach(function(c,j){c.hidden=j!==i});d.children[0].disabled=i===0;d.children[1].disabled=i===CAU.length-1;cap();luu()}
+  saiKhiDoi=function(c){if(c.dataset.xong){var n=c.querySelector('input');if(n)n.readOnly=true}cap();luu()};
+  den(i)}
+/* ===== Làm bài ===== */
+function lamBai(){
+  var st=doc()||{},dh=tao('span','dongho'),gio;cc.append(dh);
+  var bs=bangSo(function(c){c.scrollIntoView({behavior:'smooth'})}),kq=tao('div','the'),dau=tao('form','the'),nop;
+  kq.hidden=true;
+  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><button class="nutto">Bắt đầu làm bài</button>';
+  dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài.'+(D.gas?' Họ tên, lớp và bài làm được gửi về bảng điểm của giáo viên.':'');
+  than.prepend(dau,kq,bs);
+  nop=nut('Nộp bài',function(){var t=CAU.filter(function(c){return !daLam(c)}).length;
+    if(!nop.dataset.hoi){nop.dataset.hoi=1;nop.textContent=(t?'Còn '+t+' câu trống. ':'')+'Bấm lần nữa để nộp';setTimeout(function(){delete nop.dataset.hoi;nop.textContent='Nộp bài'},5000);return}
+    ketThuc()},than,'nutto');
+  function hien(m){[].forEach.call(than.children,function(x){if(x!==dau&&x!==kq)x.hidden=!m});dau.hidden=m}
+  function tick(){var c=Math.ceil((st.het-Date.now())/1000);if(c<=0){dh.textContent='HẾT GIỜ';ketThuc();return}
+    dh.textContent=('0'+Math.floor(c/60)).slice(-2)+':'+('0'+c%60).slice(-2)}
+  function chay(){hien(true);CAU.forEach(function(c){dat(c,(st.v||{})[c.dataset.n])});CAU.forEach(dau1);gio=setInterval(tick,500);tick()}
+  function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
+  function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
+  saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
+  dau.addEventListener('submit',function(ev){ev.preventDefault();st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;ghi(st);chay()});
+  function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})})}
+  function ketThuc(){if(st.nop)return;st.v=gom();st.nop=Date.now();ghi(st);khoaBai();cham()}
+  function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
+    kq.append(tao('h2','','Kết quả của '+st.ten+' ('+st.lop+')'));
+    var f=function(x){return (Math.round(x*100)/100).toLocaleString('vi-VN')};
+    kq.append(tao('p','diem',f(o.diem)+' / '+f(o.tong)+' điểm'));
+    if(o.tong>0&&o.tong!==10)kq.append(tao('p','','Quy về thang 10: '+f(o.diem/o.tong*10)));
+    if(D.coTuLuan)kq.append(tao('p','','Chưa gồm phần tự luận, thầy cô chấm riêng.'));
+    CAU.forEach(function(c){var r=(o.cau||{})[c.dataset.n],b=nutSo(c);if(r===undefined)return;b.classList.remove('day');b.classList.add(r==='dung'?'dung':'sai');
+      if(c.dataset.da!==undefined)to(c,true);else if(c.dataset.loai==='mc'){var p=c.querySelector('.p.chon');if(p)p.classList.add(r==='dung'?'dung':'sai')}});
+    kq.scrollIntoView()}
+  function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
+  var dang=false;
+  function cham(){
+    if(!D.gas){var o={diem:0,tong:0,cau:{}},m={mc:.25,tf:1,sa:.5,tl:0};CAU.forEach(function(c){var l=c.dataset.loai,s=diemCau(l,st.v[c.dataset.n]||'',c.dataset.da);o.diem+=s;o.tong+=m[l];if(l!=='tl')o.cau[c.dataset.n]=s===m[l]?'dung':'sai'});ra(o);return}
+    if(dang)return;dang=true;cho('Đang gửi bài…');
+    /* text/plain để trình duyệt không hỏi trước (preflight), Apps Script không trả lời loại yêu cầu đó */
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v})})
+    .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else ra(o)})
+    .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
+  window.addEventListener('online',function(){if(st.nop&&!st.kq)cham()});
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het)chay();else hien(false)}
+/* ===== Trình chiếu ===== */
+function trinhChieu(){
+  var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
+  var t=nut('◀',function(){den(i-1)});t.setAttribute('aria-label','Câu trước');cc.append(dem);
+  var s=nut('▶',function(){den(i+1)});s.setAttribute('aria-label','Câu sau');
+  nut('A−',function(){cỡ(-.15)});nut('A+',function(){cỡ(.15)});
+  var b=nut('Bút',function(){but=!but;b.setAttribute('aria-pressed',but);cv.classList.toggle('bat',but)});b.setAttribute('aria-pressed',false);
+  nut('Xóa nét',function(){net[i]=[];ve()});
+  var dhb=nut('Bấm giờ',function(){if(g){clearInterval(g);g=null;dhb.textContent='Bấm giờ';return}var h=Date.now()+12e4;g=setInterval(function f(){var c=Math.max(0,Math.ceil((h-Date.now())/1000));dhb.textContent=Math.floor(c/60)+':'+('0'+c%60).slice(-2);if(!c){clearInterval(g);g=null;dhb.textContent='Hết giờ'}},250)});
+  nut('Toàn màn hình',function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()});
+  function cỡ(d){co=Math.min(3,Math.max(.8,co+d));document.body.style.setProperty('--co',co);setTimeout(ve,60)}
+  function den(k){if(k<0||k>=CAU.length)return;CAU[i].classList.remove('nay');i=k;CAU[i].classList.add('nay');than.scrollTop=0;dem.textContent=(i+1)+'/'+CAU.length;ve()}
+  function ve(){var w=than.clientWidth,h=Math.max(than.clientHeight,CAU[i].offsetHeight+20),r=window.devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=w*r;cv.height=h*r;var x=cv.getContext('2d');x.scale(r,r);x.strokeStyle='#C62828';x.lineWidth=3;x.lineCap=x.lineJoin='round';(net[i]||[]).forEach(function(n){x.beginPath();n.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()})}
+  var dangVe=null;
+  cv.addEventListener('pointerdown',function(e){if(!but)return;cv.setPointerCapture(e.pointerId);dangVe=[[e.offsetX,e.offsetY]];(net[i]=net[i]||[]).push(dangVe)});
+  cv.addEventListener('pointermove',function(e){if(dangVe){dangVe.push([e.offsetX,e.offsetY]);ve()}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){dangVe=null})});
+  document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')den(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')den(i-1)});
+  window.addEventListener('resize',ve);than.addEventListener('click',function(){setTimeout(ve,30)});den(0)}
+({'bai-giang':baiGiang,'luyen-tap':luyenTap,'lam-bai':lamBai,'trinh-chieu':trinhChieu})[D.ban]();
+})();
+
+</script>
+</body>
+</html>
